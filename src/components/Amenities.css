@@ -1,0 +1,38 @@
+/* src/components/Amenities.css */
+.amenities-section {
+  background-color: #e6e7e8; /* Matches your gray sections */
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.amenities-header {
+  margin-bottom: 50px;
+}
+
+.amenities-header h2 {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.amenities-header .teal-divider {
+  width: 50px;
+  height: 2px;
+  background-color: var(--primary-teal);
+  margin: 0 auto;
+}
+
+/* IMAGE STYLING */
+.amenities-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.amenities-img {
+  max-width: 1000px; /* Limits width so it doesn't get too huge on big screens */
+  width: 100%;       /* Ensures it shrinks on mobile */
+  height: auto;      /* Maintains aspect ratio */
+  display: block;
+}

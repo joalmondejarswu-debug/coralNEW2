@@ -1,0 +1,72 @@
+/* src/components/Hero.css */
+.hero {
+  height: 85vh; /* Takes up most of the screen height */
+  width: 100%;
+  
+  /* Background Image with a slightly darker overlay */
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), 
+    url('home1.png'); 
+    /* REPLACE URL ABOVE WITH YOUR IMAGE PATH LATER */
+    
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content {
+  color: white;
+  padding: 0 20px; 
+  /* Base font for the container */
+  font-family: 'Poppins', sans-serif; 
+}
+
+.hero-content h1 {
+  /* ADDED: Montserrat font family specifically for the heading */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 400; /* Regular weight */
+  margin-bottom: 30px;
+  line-height: 1.2;
+  /* UPDATED: Exact shadow values from your screenshot */
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); 
+}
+
+/* THE NEW & IMPROVED BOOK NOW BUTTON */
+.book-btn {
+  background-color: #054659; /* Your exact requested color */
+  color: white;
+  border: none;
+  padding: 18px 50px; 
+  font-size: 1.2rem; 
+  font-weight: 400; 
+  font-family: 'Poppins', sans-serif; /* Keeping button as Poppins */
+  letter-spacing: 1px;
+  border-radius: 0; /* Square corners */
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); 
+  transition: all 0.3s ease; 
+}
+
+/* Sleek hover effect */
+.book-btn:hover {
+  background-color: #032b38; 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); 
+}
+
+/* MOBILE RESPONSIVE TWEAKS */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem; 
+  }
+  .book-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+  }
+}

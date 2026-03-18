@@ -1,0 +1,83 @@
+.about-section {
+  display: flex;
+  flex-wrap: wrap; /* Allows stacking on mobile */
+  background-color: white;
+  min-height: 600px; /* Ensures substantial height */
+}
+
+/* LEFT SIDE: TEXT */
+.about-content {
+  flex: 1;
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* ADDED: Forces everything in this box to align left */
+  min-width: 300px; /* Prevents squishing */
+  text-align: left; /* ADDED: Backup left-alignment for text elements */
+}
+
+.about-content h3 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+.teal-line {
+  width: 50px;
+  height: 2px;
+  background-color: var(--primary-teal);
+  margin-bottom: 30px;
+}
+
+.about-content p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  text-align: left; /* ADDED: Explicitly left-aligns the paragraph text */
+  text-indent: 40px; /* ADDED: Creates the classic indentation at the start of each paragraph */
+}
+
+.learn-more-btn {
+  background-color: var(--primary-teal);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: fit-content;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.learn-more-btn:hover {
+  background-color: #00464a;
+}
+
+/* RIGHT SIDE: IMAGE */
+.about-image {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image fills space without stretching */
+  display: block;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 900px) {
+  .about-section {
+    flex-direction: column;
+  }
+  .about-content {
+    padding: 50px 30px;
+  }
+  .about-image {
+    height: 400px; /* Fixed height for image on mobile */
+  }
+}

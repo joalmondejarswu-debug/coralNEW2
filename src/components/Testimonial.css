@@ -1,0 +1,111 @@
+/* src/components/Testimonial.css */
+
+.testimonial-section {
+  display: flex;
+  width: 100%;
+  padding: 0; /* Removes all white space above and below the section */
+  margin: 0;
+  background-color: #ffffff;
+}
+
+/* Frame Wrapper: Stretches 100% of the screen */
+.testimonial-section .testimonial-frame {
+  display: flex;
+  width: 100%;
+  max-width: 100%; /* Edge-to-edge */
+  margin: 0;
+  border: none;
+  box-shadow: none; 
+}
+
+/* The Image Side: Flush top/bottom/right, with the white left margin */
+.testimonial-section .testimonial-image {
+  flex: 1;
+  /* 0 top, 0 right, 0 bottom, 20px left margin */
+  padding: 0 0 0 20px; 
+  min-height: 450px;
+  box-sizing: border-box;
+  background-color: #ffffff; /* Ensures the gap stays white */
+}
+
+.testimonial-section .testimonial-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The Text Side */
+.testimonial-section .testimonial-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon text"
+    "icon author";
+  column-gap: 25px;
+  padding: 80px 8% 80px 5%; 
+  box-sizing: border-box;
+  align-content: center;
+  background-color: #ffffff;
+}
+
+/* The Teal Quote Icon */
+.testimonial-section .quote-icon {
+  grid-area: icon;
+  margin-top: 5px; 
+}
+
+.testimonial-section .quote-icon svg {
+  width: 45px;
+  height: auto;
+}
+
+/* The Paragraph */
+.testimonial-section .quote-text {
+  grid-area: text;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem; 
+  color: #333;
+  line-height: 1.8;
+  margin: 0 0 20px 0;
+  font-weight: 400;
+}
+
+/* The Author Name */
+.testimonial-section .quote-author {
+  grid-area: author;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-section .author-name {
+  font-size: 0.9rem; 
+  font-weight: 400;
+  color: #444;
+}
+
+/* Adding a hyphen before the name */
+.testimonial-section .author-name::before {
+  content: "-";
+}
+
+/* Hiding the "-Guest" title */
+.testimonial-section .author-title {
+  display: none; 
+}
+
+/* Mobile Responsive */
+@media (max-width: 850px) {
+  .testimonial-section .testimonial-frame {
+    flex-direction: column;
+  }
+  .testimonial-section .testimonial-image {
+    padding: 0 20px; /* Adds margins to sides on mobile so it doesn't bleed weirdly */
+    min-height: 350px;
+  }
+  .testimonial-section .testimonial-content {
+    padding: 60px 30px;
+  }
+}

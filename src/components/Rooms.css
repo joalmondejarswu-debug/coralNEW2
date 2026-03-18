@@ -1,0 +1,288 @@
+/* src/components/Rooms.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@400;500;600&display=swap');
+
+.rooms-section {
+  padding: 80px 20px;
+  background-color: #e8e8e8;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.rooms-section .rooms-header {
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rooms-section .rooms-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.rooms-section .teal-divider {
+  width: 60px;
+  height: 3px;
+  background-color: #054659;
+  margin-bottom: 25px;
+}
+
+.rooms-section .rooms-description {
+  max-width: 700px;
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif; 
+}
+
+/* CARDS CONTAINER */
+.rooms-section .cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px; 
+  flex-wrap: wrap; 
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+/* INDIVIDUAL CARD STYLING - FORCED VERTICAL */
+.rooms-section .room-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 500px; 
+  border-radius: 0 !important; 
+  overflow: hidden; 
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15) !important;
+  display: flex !important;
+  flex-direction: column !important; /* FORCES VERTICAL LAYOUT */
+  text-align: left; 
+  margin: 0;
+  border: none;
+}
+
+.rooms-section .card-image {
+  width: 100%;
+  padding: 0;
+}
+
+.rooms-section .card-image img {
+  width: 100%;
+  height: 320px; 
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.rooms-section .card-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; 
+}
+
+.rooms-section .card-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+}
+
+.rooms-section .card-content hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0 0 25px 0;
+}
+
+/* ICONS & FEATURES LIST */
+.rooms-section .room-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+}
+
+.rooms-section .room-features li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px; 
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Forces the text next to the icons to be Poppins */
+.rooms-section .room-features span {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400; /* Standard, readable weight */
+}
+
+.rooms-section .icon {
+  margin-right: 15px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CARD FOOTER (INQUIRE BUTTON) */
+.rooms-section .card-footer {
+  margin-top: auto; 
+  display: flex;
+  justify-content: flex-end; 
+}
+
+.rooms-section .inquire-btn {
+  background-color: #054659;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 0; 
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.rooms-section .inquire-btn:hover {
+  background-color: #032b38;
+}
+
+/* MOBILE RESPONSIVE TWEAKS */
+@media (max-width: 768px) {
+  .rooms-section .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .rooms-section .room-card {
+    max-width: 90%;
+  }
+}
+
+/* Centered Header Styles */
+.rooms-header-centered {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.rooms-header-centered h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.teal-divider-centered {
+  width: 60px;
+  height: 2px;
+  background-color: #558793;
+  margin: 0 auto;
+}
+
+/* 3-Column Grid for Cards */
+.cards-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* Card Styling adjustments */
+.room-card {
+  flex: 1; /* This forces all cards to share the space equally in one row */
+  min-width: 300px; /* Prevents them from getting impossibly thin */
+  
+  /* Keep your existing background, border-radius, box-shadow, etc. below: */
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.card-content hr {
+  border: 0;
+  border-top: 1px solid #eaeaea;
+  margin-bottom: 15px;
+}
+
+.room-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  flex-grow: 1;
+}
+
+.room-features li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 0.85rem; /* Matched to the smaller text in your picture */
+  color: #444;
+}
+
+.room-features .icon {
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end; 
+}
+
+.inquire-btn {
+  background-color: #054659;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.inquire-btn:hover {
+  background-color: #032e3b;
+}
+
+/* Responsive design for tablets and mobile */
+@media (max-width: 850px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr); /* Drops to 2 columns only on smaller screens */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr; /* 1 column for mobile phones */
+  }
+}

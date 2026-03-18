@@ -1,0 +1,733 @@
+/* =========================================
+   CSS VARIABLES (THEME CONFIGURATION)
+   ========================================= */
+:root {
+  --primary-color: #0b4d54;
+  --primary-hover: #083b40;
+  --bg-color: #E8E8E8;
+  --surface-color: #ffffff;
+  --text-main: #111111;
+  --text-muted: #666666;
+  --text-light: #888888;
+  --danger-color: #cc0000;
+  --border-color: #eaeaea;
+  --border-light: #e0e0e0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 30px;
+  --transition-speed: 0.2s;
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Global Reset for better sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   OVERALL PAGE BACKGROUND
+   ========================================= */
+.results-page-wrapper {
+  background-color: var(--bg-color); 
+  min-height: 100vh;
+  padding: 100px 5% 50px 5%;
+  font-family: 'Arial', sans-serif;
+}
+
+/* TOP DATE BAR */
+.top-date-bar {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-pill);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  width: max-content;
+  max-width: 100%; /* Prevents overflow on mobile */
+  margin: 0 auto 40px auto;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-right: 30px;
+}
+
+.calendar-icon svg { width: 24px; height: 24px; color: var(--primary-color); }
+.arrow-icon { width: 18px; height: 18px; color: var(--text-muted); }
+.date-text { font-size: 14px; font-weight: 500; color: var(--text-main); }
+
+.promo-btn {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background var(--transition-speed);
+}
+.promo-btn:hover { background-color: #f5f5f5; }
+
+/* =========================================
+   TWO COLUMN LAYOUT
+   ========================================= */
+.results-layout-container {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.rooms-column {
+  flex: 7; 
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* =========================================
+   HORIZONTAL ROOM CARD (UPDATED SIZING FIXES)
+   ========================================= */
+.horizontal-room-card {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* Stacks the top content and bottom amenities bar */
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.horizontal-room-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* NEW: Keeps image and text side-by-side */
+.card-top-content {
+  display: flex;
+  flex-direction: row; 
+}
+
+/* UPDATED: Locked dimensions so it doesn't stretch the card */
+.card-image-wrapper {
+  flex-shrink: 0;
+  width: 320px; /* Fixed width */
+  position: relative;
+}
+
+/* UPDATED: Forces the image to fit its container perfectly */
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--primary-color);
+  color: var(--surface-color);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* UPDATED: Allows the text side to fill the remaining space */
+.card-details-wrapper {
+  flex-grow: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-text-content h3 { margin: 0 0 10px 0; font-size: 18px; color: var(--text-main); }
+.card-text-content p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin: 0; }
+
+/* PRICE & ADD ACTION */
+.card-action-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.price-block { text-align: right; }
+.strikethrough-price { color: var(--danger-color); text-decoration: line-through; font-size: 13px; font-weight: bold; }
+.current-price-row { display: flex; align-items: baseline; gap: 5px; }
+.large-price { font-size: 22px; font-weight: bold; color: var(--text-main); }
+.night-label { font-size: 12px; color: var(--text-light); }
+
+.add-button-container { position: relative; }
+.add-btn {
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  border: none;
+  padding: 8px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background var(--transition-speed);
+}
+.add-btn:hover { background-color: var(--primary-hover); }
+
+/* CARD BOTTOM BAR */
+.card-bottom-bar {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+.card-bottom-bar:hover { background-color: var(--primary-hover); }
+
+/* =========================================
+   TRUE OUTSIDE MODAL STYLES
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px); 
+}
+
+.booking-modal-content {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  width: 90%;
+  max-width: 350px; 
+  box-shadow: var(--shadow-lg);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-room-title {
+  font-size: 16px;
+  color: var(--text-main);
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+.popover-row-container { margin-bottom: 12px; }
+
+.popover-row.gray-box {
+  background-color: #e5e5e5;
+  border-radius: var(--radius-md);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.popover-label { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+.counter-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 4px 12px;
+  width: 90px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.counter-pill button {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--text-main);
+  padding: 0 5px;
+}
+
+.counter-pill span { font-size: 14px; font-weight: bold; color: var(--text-main); }
+
+.popover-hint {
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: right;
+  margin-top: -4px;
+  padding-right: 15px;
+}
+
+.popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  background: var(--surface-color);
+  border: 1px solid #ccc;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-main);
+  transition: background var(--transition-speed);
+}
+.cancel-btn:hover { background: #f5f5f5; }
+
+.confirm-btn {
+  background: var(--primary-color);
+  color: var(--surface-color);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background var(--transition-speed);
+}
+.confirm-btn:hover { background: var(--primary-hover); }
+
+/* =========================================
+   UPDATED RESERVATION SUMMARY (CART)
+   ========================================= */
+.cart-sidebar {
+  flex: 3.5; 
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 100px;
+  height: max-content;
+}
+
+/* Empty State */
+.cart-image-placeholder {
+  width: 100%; height: 200px; background: var(--border-light); border-radius: var(--radius-md); margin-bottom: 20px;
+}
+.empty-cart-text { font-size: 18px; text-align: center; color: var(--text-muted); font-weight: 600; margin: 0; }
+
+/* Filled State */
+.reservation-summary { display: flex; flex-direction: column; }
+.summary-title { text-align: center; font-size: 22px; margin: 0 0 10px 0; color: var(--text-main); }
+.summary-dates { display: flex; justify-content: center; align-items: center; gap: 15px; font-size: 15px; font-weight: 500; margin-bottom: 20px; color: var(--text-main); }
+.summary-arrow { width: 18px; height: 18px; color: var(--text-main); }
+.summary-divider { border: none; border-top: 1px solid var(--border-light); width: 100%; margin: 15px 0; }
+
+.summary-items-list { display: flex; flex-direction: column; gap: 20px; }
+.summary-item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 5px; }
+.item-name { font-size: 15px; font-weight: 500; color: var(--text-main); line-height: 1.4; margin: 0; }
+.item-price { font-size: 15px; font-weight: 500; color: var(--text-light); }
+.item-promo-text { font-size: 14px; color: #999; font-weight: 500; margin: 0; }
+
+.totals-row { display: flex; justify-content: space-between; font-size: 15px; color: var(--text-main); margin-bottom: 12px; font-weight: 500; }
+.totals-row.bold-total { font-weight: 700; font-size: 16px; margin-top: 15px; }
+.deposit-row { font-weight: 700; font-size: 16px; margin-bottom: 25px; color: var(--text-main); }
+
+.book-now-btn {
+  width: 100%;
+  background: var(--primary-color);
+  color: var(--surface-color);
+  border: none;
+  padding: 16px;
+  border-radius: var(--radius-pill); 
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background var(--transition-speed);
+}
+.book-now-btn:hover { background: var(--primary-hover); }
+
+/* =========================================
+   STEP 2 (ADD-ONS & GUESTS) STYLES
+   ========================================= */
+.step-two-container { display: flex; flex-direction: column; gap: 20px; }
+
+.white-panel {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.white-panel h2 { font-size: 24px; margin: 0 0 5px 0; color: var(--text-main); }
+
+.panel-header-back { display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 5px; }
+.panel-header-back svg { width: 24px; height: 24px; color: var(--text-light); transition: color var(--transition-speed); }
+.panel-header-back:hover svg { color: var(--text-main); }
+
+.panel-subtitle { font-size: 13px; color: var(--text-light); margin-top: 0; margin-bottom: 30px; line-height: 1.5; }
+
+.addon-room-heading {
+  font-size: 15px;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--primary-color);
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+.addon-card { border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.addon-img-container img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.addon-details { padding: 20px; }
+.addon-details h3 { margin: 0 0 5px 0; font-size: 18px; color: var(--text-main); }
+.addon-rate { margin: 0 0 15px 0; font-size: 13px; color: var(--text-muted); }
+.addon-rate strong { color: var(--text-main); }
+.addon-availability-label { font-size: 11px; color: #aaa; margin: 0 0 8px 0; }
+
+.days-pills { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
+.day-pill {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid #ddd;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--text-light);
+}
+
+.addon-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.addon-total { font-size: 20px; color: var(--text-main); font-weight: bold; }
+.addon-total span { font-size: 12px; font-weight: normal; color: var(--text-muted); margin-left: 5px; }
+
+.action-btn-dark {
+  background: var(--primary-color);
+  color: var(--surface-color);
+  border: none;
+  padding: 8px 25px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+.action-btn-dark:hover { background: var(--primary-hover); }
+
+/* GUEST FORM STYLES */
+.guest-form { display: flex; flex-direction: column; gap: 15px; }
+.form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+
+.guest-form input {
+  flex: 1;
+  min-width: 200px; 
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+  color: var(--text-main);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+.guest-form input::placeholder { color: #999; }
+.guest-form input:focus { 
+  border-color: var(--primary-color); 
+  box-shadow: 0 0 0 2px rgba(11, 77, 84, 0.1); 
+}
+
+.full-width { width: 100%; }
+.form-submit-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* =========================================
+   STEP 3 (PAYMENT) STYLES
+   ========================================= */
+.payment-panel { padding: 40px; }
+
+.payment-option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--border-color);
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color var(--transition-speed);
+  border: 1px solid transparent;
+}
+.payment-option-row:hover { background-color: var(--border-light); }
+
+.payment-option-left { display: flex; align-items: center; gap: 12px; }
+.payment-option-left input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary-color); cursor: pointer; }
+.payment-label-text { font-size: 15px; font-weight: 600; color: var(--text-main); }
+.payment-icon svg { width: 24px; height: 24px; color: #555; }
+
+/* =========================================
+   STEP 4 (BANK INSTRUCTIONS) STYLES
+   ========================================= */
+.step-four-container { padding: 10px 0; animation: modalFadeIn 0.3s ease-in-out; }
+
+.s4-dates-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: var(--surface-color);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap; 
+}
+
+.s4-date-item { text-align: center; }
+.s4-date-label { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
+.s4-date-value { font-size: 26px; font-weight: 700; color: var(--primary-color); margin: 0; }
+.s4-arrow { width: 28px; height: 28px; color: var(--primary-color); }
+
+.s4-box {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-sm);
+}
+.accom-box { border: 2px solid #2da5f3; }
+
+.s4-box-header { background: #f4f4f4; padding: 15px 25px; font-size: 16px; font-weight: 600; color: var(--text-main); }
+.s4-box-content { padding: 25px; }
+
+.s4-room-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.s4-room-row img { width: 140px; height: 90px; object-fit: cover; border-radius: 8px; }
+.s4-room-row h4 { font-size: 15px; color: var(--text-main); margin: 0; }
+
+.s4-instructions p { font-size: 14px; line-height: 1.6; color: #444; margin-top: 0; margin-bottom: 15px; }
+
+.s4-qr-section { text-align: center; margin: 30px 0; }
+.s4-qr-img { max-width: 260px; width: 100%; margin: 0 auto; display: block; }
+
+/* =========================================
+   TERMS AND CONDITIONS MODAL STYLES
+   ========================================= */
+.tc-modal-content {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: 90%;
+  max-width: 600px; 
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+.tc-title { font-size: 24px; color: var(--text-main); text-align: center; margin-top: 0; margin-bottom: 25px; }
+
+.tc-scroll-area { overflow-y: auto; padding-right: 10px; flex: 1; }
+/* Custom Scrollbar for Modal */
+.tc-scroll-area::-webkit-scrollbar { width: 6px; }
+.tc-scroll-area::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+.tc-section { margin-bottom: 25px; }
+.tc-section h3 { font-size: 16px; color: var(--text-main); margin: 0 0 10px 0; }
+.tc-section ul { padding-left: 20px; margin: 0 0 15px 0; color: #555; font-size: 13px; line-height: 1.6; }
+.tc-section li { margin-bottom: 6px; }
+.tc-sub-bold { font-weight: 700; color: #333; font-size: 13px; margin: 15px 0 8px 0; }
+
+.tc-footer {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 25px;
+}
+
+.tc-checkbox-container { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.tc-checkbox-container input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-color); cursor: pointer; }
+.tc-checkbox-text { font-size: 14px; color: #333; margin: 0; }
+
+.confirm-booking-btn {
+  background: var(--primary-color);
+  color: var(--surface-color);
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background var(--transition-speed), opacity var(--transition-speed);
+  width: 100%;
+  max-width: 350px;
+}
+.confirm-booking-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.confirm-booking-btn:disabled { background: #a0b6b8; cursor: not-allowed; opacity: 0.7; }
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+   ========================================= */
+
+/* Tablet layout adjustments */
+@media (max-width: 992px) {
+  .results-layout-container {
+    flex-direction: column; 
+  }
+
+  .cart-sidebar {
+    width: 100%;
+    position: static; 
+  }
+
+  /* UPDATED: Target .card-top-content here to stack image and details on mobile */
+  .card-top-content {
+    flex-direction: column; 
+  }
+
+  /* UPDATED: Let the image wrapper take full width when stacked */
+  .card-image-wrapper {
+    width: 100%; 
+    min-height: 250px;
+  }
+}
+
+/* Mobile layout adjustments */
+@media (max-width: 768px) {
+  .results-page-wrapper {
+    padding: 80px 3% 30px 3%; 
+  }
+
+  .top-date-bar {
+    flex-direction: column;
+    width: 100%;
+    border-radius: var(--radius-md);
+    text-align: center;
+    padding: 15px;
+  }
+
+  .date-display {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .card-action-row {
+    flex-direction: column; 
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .price-block {
+    text-align: left;
+  }
+
+  .payment-panel, 
+  .white-panel, 
+  .tc-modal-content {
+    padding: 20px; 
+  }
+
+  .s4-dates-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .s4-arrow {
+    transform: rotate(90deg); 
+  }
+}
+
+/* =========================================
+   STEP 5 (SUCCESS / THANK YOU SCREEN)
+   ========================================= */
+
+.success-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.success-card {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 50px 40px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: modalFadeIn 0.4s ease-out;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  color: #2e7d32; 
+  background: rgba(46, 125, 50, 0.1); 
+  padding: 16px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.success-title {
+  font-size: 28px;
+  color: var(--text-main);
+  margin: 0 0 15px 0;
+  font-weight: 700;
+}
+
+.success-res-number {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin: 0 0 25px 0;
+  background: var(--bg-color);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.success-pending-msg {
+  font-size: 16px;
+  color: var(--primary-color);
+  margin: 0 0 10px 0;
+}
+
+.success-email-msg {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .success-card {
+    padding: 40px 20px;
+  }
+  .success-title {
+    font-size: 24px;
+  }
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    padding: 14px;
+  }
+}

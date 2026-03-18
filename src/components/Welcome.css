@@ -1,0 +1,32 @@
+.welcome-section {
+  background-color: #e6e7e8; /* Light gray background matching screenshot */
+  padding: 80px 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-container {
+  max-width: 800px; /* Keeps text from getting too wide */
+}
+
+.welcome-section h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.teal-divider {
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary-teal); /* Uses your global teal variable */
+  margin: 0 auto 30px auto; /* Centers the line */
+}
+
+.welcome-section p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.8;
+  font-weight: 400;
+}

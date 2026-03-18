@@ -1,0 +1,94 @@
+/* src/components/Footer.css */
+.footer-section {
+  background-color: white;
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.1); 
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between; /* Spreads the two columns apart */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  flex-wrap: wrap; /* Allows stacking on mobile */
+  gap: 40px;
+}
+
+/* COLUMNS */
+.footer-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+.footer-column h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.footer-column p {
+  color: #888;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-link {
+  color: #00464a; /* Dark Teal color from screenshot */
+  transition: transform 0.2s;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+  color: #005f63; /* Lighter teal on hover */
+}
+
+/* CONTACT LIST */
+.contact-info .contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #888;
+  font-size: 0.95rem;
+}
+
+.contact-item a {
+  text-decoration: none;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.contact-item a:hover {
+  color: #00464a;
+  text-decoration: underline;
+}
+
+/* Styling the generic emojis to look like teal icons */
+.icon-pin, .icon-phone, .icon-mail {
+  font-size: 1.2rem;
+  filter: hue-rotate(180deg) brightness(0.6); /* Hack to make emojis look teal/darker */
+  /* Alternatively, replace the emojis in JSX with actual SVGs for exact color match */
+}
+
+/* BOTTOM BAR */
+.footer-bottom-bar {
+  background-color: #00464a; /* The dark teal strip at the bottom */
+  height: 100px; /* Thick bar as shown in image */
+  width: 100%;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    padding: 60px 30px;
+  }
+}
